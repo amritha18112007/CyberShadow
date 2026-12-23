@@ -1,0 +1,8 @@
+{
+    "java.project.referencedLibraries": {
+        "include": [
+            "lib/**/*.jar",
+            "/Users/amritha-zstk446/Downloads/mysql-connector-j-26.10.0/mysql-connector-j-26.10.0.jar"
+        ]
+    }
+}

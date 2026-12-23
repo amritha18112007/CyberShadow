@@ -1,0 +1,112 @@
+CREATE DATABASE IF NOT EXISTS cyber_shadow;
+
+USE cyber_shadow;
+
+CREATE TABLE players (
+    player_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    salt VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'PLAYER',
+    security_question_id INT NULL,
+    security_answer_hash VARCHAR(255) NULL,
+    loader_score INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    last_active_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE missions (
+    mission_id INT PRIMARY KEY,
+    track_code VARCHAR(32) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    desc_key VARCHAR(120) NOT NULL,
+    INDEX idx_missions_track (track_code, mission_id)
+);
+
+CREATE TABLE mission_hints (
+    hint_id INT AUTO_INCREMENT PRIMARY KEY,
+    mission_id INT NOT NULL,
+    hint_no TINYINT NOT NULL,
+    desc_key VARCHAR(120) NOT NULL,
+    UNIQUE KEY uq_mission_hint (mission_id, hint_no),
+    CONSTRAINT fk_hints_mission FOREIGN KEY (mission_id) REFERENCES missions (mission_id) ON DELETE CASCADE
+);
+
+CREATE TABLE evidence (
+    evidence_id INT AUTO_INCREMENT PRIMARY KEY,
+    mission_id INT NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    desc_key VARCHAR(120) NOT NULL,
+    CONSTRAINT fk_evidence_mission FOREIGN KEY (mission_id) REFERENCES missions (mission_id) ON DELETE CASCADE
+);
+
+CREATE TABLE decision_options (
+    option_id INT AUTO_INCREMENT PRIMARY KEY,
+    mission_id INT NOT NULL,
+    decision_code VARCHAR(64) NOT NULL,
+    option_no INT NOT NULL,
+    desc_key VARCHAR(120) NOT NULL,
+    security_change INT NOT NULL DEFAULT 0,
+    threat_change INT NOT NULL DEFAULT 0,
+    trust_change INT NOT NULL DEFAULT 0,
+    CONSTRAINT fk_options_mission FOREIGN KEY (mission_id) REFERENCES missions (mission_id) ON DELETE CASCADE
+);
+
+CREATE TABLE progress (
+    progress_id INT AUTO_INCREMENT PRIMARY KEY,
+    player_id INT NOT NULL,
+    track_code VARCHAR(32) NOT NULL,
+    current_mission_id INT NOT NULL,
+    security_score INT NOT NULL DEFAULT 50,
+    threat_level INT NOT NULL DEFAULT 0,
+    trust_score INT NOT NULL DEFAULT 50,
+    time_taken_seconds INT NOT NULL DEFAULT 0,
+    ending VARCHAR(64) NULL,
+    UNIQUE KEY uq_player_track (player_id, track_code),
+    CONSTRAINT progress_ibfk_1 FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE,
+    CONSTRAINT fk_progress_mission FOREIGN KEY (current_mission_id) REFERENCES missions (mission_id)
+);
+
+CREATE TABLE mission_stats (
+    player_id INT NOT NULL,
+    mission_id INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'IN_PROGRESS',
+    attempts INT NOT NULL DEFAULT 1,
+    hints_used INT NOT NULL DEFAULT 0,
+    PRIMARY KEY (player_id, mission_id),
+    CONSTRAINT fk_stats_player FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE,
+    CONSTRAINT fk_stats_mission FOREIGN KEY (mission_id) REFERENCES missions (mission_id) ON DELETE CASCADE
+);
+
+CREATE TABLE evidence_collected (
+    player_id INT NOT NULL,
+    evidence_id INT NOT NULL,
+    PRIMARY KEY (player_id, evidence_id),
+    CONSTRAINT fk_ev_col_player FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE,
+    CONSTRAINT fk_ev_col_evidence FOREIGN KEY (evidence_id) REFERENCES evidence (evidence_id) ON DELETE CASCADE
+);
+
+CREATE TABLE decisions (
+    player_id INT NOT NULL,
+    option_id INT NOT NULL,
+    decision_code VARCHAR(64) NOT NULL,
+    PRIMARY KEY (player_id, decision_code),
+    CONSTRAINT fk_dec_player FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE,
+    CONSTRAINT fk_dec_option FOREIGN KEY (option_id) REFERENCES decision_options (option_id) ON DELETE CASCADE
+);
+
+CREATE TABLE badges (
+    badge_id INT AUTO_INCREMENT PRIMARY KEY,
+    badge_code VARCHAR(64) NOT NULL UNIQUE,
+    badge_name VARCHAR(120) NOT NULL,
+    track_code VARCHAR(32) NULL
+);
+
+CREATE TABLE player_badges (
+    player_id INT NOT NULL,
+    badge_id INT NOT NULL,
+    earned_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (player_id, badge_id),
+    CONSTRAINT fk_pb_player FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE,
+    CONSTRAINT fk_pb_badge FOREIGN KEY (badge_id) REFERENCES badges (badge_id) ON DELETE CASCADE
+);

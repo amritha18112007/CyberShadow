@@ -1,0 +1,283 @@
+M1_INTRO=An employee named [Mira] reported a suspicious email saying her [Asterion Systems] account will lock in two hours unless she logs in again. The email uses the company logo, an urgent warning, and a login button. Mira did not type her password, but she downloaded an attached file before reporting it. Examine the clues, talk to any witnesses, and choose the right action.
+M1_OPT_1=Report the email to the security team, save the email details and attachment safely for checking, and tell Mira not to open the link or file.
+M1_IMPACT=In real companies, fake login emails (phishing) are the most common way hackers break in. Forwarding a dangerous link puts more workers at risk, while reporting and blocking it stops the fake sender for everyone in the company.
+
+M1_WITNESS_NAME=Mira (Marketing Coordinator)
+M1_WITNESS_1=I saw the email at [8:42 AM] right after starting work. The top banner looked just like our [Asterion HR] page, so it seemed real at first.
+M1_WITNESS_2=I opened it on my [work laptop] on office Wi-Fi. When the HTML file downloaded, a blank browser window flashed for a second and closed, and I never typed my password.
+M1_WITNESS_3=Two coworkers in [Finance] told me they got a similar warning yesterday afternoon, though neither of them clicked the button.
+
+M2_INTRO=Login logs showed strange sign-in attempts targeting [Devon], a junior system admin who manages test servers. Several logins succeeded late at night from an unknown IP address, followed by a quick check of admin permissions. Investigate the login records, check for leaked passwords, and decide how to secure the account.
+M2_OPT_1=Force an immediate password reset, log out all active sessions, turn on [MFA], and check if any admin permissions were changed.
+M2_IMPACT=In real attacks, hackers test leaked passwords from other websites against company logins. Even if a user changes their password, hackers stay logged in unless active sessions are closed and two-step verification (MFA) is turned on.
+
+M2_WITNESS_NAME=Devon (Junior Systems Admin)
+M2_WITNESS_1=The strange logins happened around [2:15 AM] when nobody on our team was scheduled to work on the servers.
+M2_WITNESS_2=Sometimes I check server alerts from my [personal tablet] at home, and I used that same password on a public coding forum last year.
+M2_WITNESS_3=I never got any [login approval prompt] on my phone during those late-night sign-ins.
+
+M3_INTRO=Network monitors noticed steady outgoing connections every [15 minutes] from an internal analytics server to an unknown external IP address. The data packets are the exact same small size and keep sending even at midnight. Check the network clues and decide how to handle the server.
+M3_OPT_1=Disconnect the server from the internal network, save its running memory and scheduled tasks for investigation, and block the external IP on the firewall.
+M3_IMPACT=Outgoing traffic that repeats on a fixed timer is a classic sign of malware talking to a hacker's control server. Restarting the machine or deleting logs erases clues stored in memory and lets the hidden task reconnect as soon as it boots up.
+
+M3_WITNESS_NAME=Elena (Network Operations Lead)
+M3_WITNESS_1=The outgoing signals fire every [15 minutes] on the dot, even after midnight when office computers are quiet.
+M3_WITNESS_2=The traffic comes from an older [analytics build server] that was left outside our main security monitoring group.
+M3_WITNESS_3=Whoever created the scheduled task named it [telemetry sync] so it would look like a normal system tool.
+
+M4_INTRO=Late-night database logs recorded heavy read activity on a restricted [R&D folder] holding private product designs. The requests came from an internal jump server using a service account meant only for nightly backups. Analyze the access trail and choose your response.
+M4_OPT_1=Disable the compromised service account, block jump-server access to sensitive databases, save the audit logs, and start a full breach review.
+M4_IMPACT=Hackers often take over automated service accounts with too many permissions to move quietly inside a company network. Slowing down the connection only delays data theft; disabling the stolen account stops the attacker immediately.
+
+M4_WITNESS_NAME=Marcus (Database Custodian)
+M4_WITNESS_1=The large data export ran at [11:50 PM] right before the nightly backup time, hiding the sudden spike in disk activity.
+M4_WITNESS_2=The database request came from an [internal jump server] instead of an outside VPN connection.
+M4_WITNESS_3=Only three senior engineers have permission to read the [client vault], and none of them requested changes that night.
+
+M5_INTRO=All four incidents connect to one coordinated attack called [Shadow Protocol], now preparing a final data transfer from Asterion's main signing server. Logs show the attacker is minutes away from stealing master security keys. Review the final clues and choose your response.
+M5_OPT_1=Isolate the network zones immediately, replace all signing keys and API passwords, save the full evidence trail from all cases, and alert company leaders.
+M5_IMPACT=When an attacker is actively stealing master keys, waiting and watching risks permanent loss of security and customer trust. Fast network isolation and key replacement stop the theft while keeping evidence safe.
+
+M5_WITNESS_NAME= Vance (Chief Information Security Officer)
+M5_WITNESS_1=Every step—from [Mira's fake email] to the [jump server access]—is part of one planned attack aimed at our main signing keys.
+M5_WITNESS_2=Our [hardware security module] is still safe, which means the attacker has not copied the master certificate yet.
+M5_WITNESS_3=The action you choose right now will either lock [Shadow] out for good or give them time to escape with our data.
+
+ENDING_GOOD=SHADOW EXPOSED: Your investigation connected the fake login email, reused password, hidden server beacons, and database access. By saving the clues, isolating infected servers, and resetting keys quickly, you stopped the data theft before any master keys were stolen. Asterion shut down the Shadow attack and protected its network.
+ENDING_NEUTRAL=PARTIAL TRUTH: You stopped parts of the attack, but missed clues or slower actions gave the attackers behind Shadow Protocol time to erase their tracks. Asterion's main servers survived, though some questions remain unanswered.
+ENDING_BAD=SHADOW WINS: Important clues were missed and action came too late. Before defenders could block the internal servers, Shadow Protocol stole Asterion's private designs and security keys, causing a serious crisis for the company.
+
+M6_INTRO=Asterion's customer portal recorded unusual login requests containing quotes and SQL keywords in the email field. Several requests returned full account profiles without a valid password. Check the web clues, talk to the developer, and choose how to fix the login form.
+M6_OPT_1=Replace the raw string query with prepared statements, block the attacking IP on the firewall, and reset sessions for exposed customer accounts.
+M6_IMPACT=In real websites, building SQL queries by joining user text lets attackers rewrite database commands (SQL Injection). Simple word filters are easily bypassed with mixed case or symbols, whereas prepared statements keep user input strictly separate from SQL code.
+M6_WITNESS_NAME=Rohan (Backend Web Developer)
+M6_WITNESS_1=The strange login requests started at [3:10 AM] right after we deployed the new customer search and sign-in update.
+M6_WITNESS_2=I tested the form on my [staging laptop], and it worked normally for regular emails, so I didn't test special characters like single quotes.
+M6_WITNESS_3=We noticed the database CPU jumped to [95%] during those requests because large tables were being dumped in one response.
+
+M7_INTRO=Support agents reported that opening a new customer ticket causes their browser screen to flicker and silently send a background request to an outside site. Check the ticket data, talk to the support lead, and choose the right fix.
+M7_OPT_1=Escape all user text before displaying it on web pages, remove the infected ticket from the database, and reset admin session cookies.
+M7_IMPACT=When a website saves user text and shows it without escaping HTML characters, attackers can plant hidden JavaScript (Stored XSS) that runs inside every staff member's browser and steals their login cookies.
+M7_WITNESS_NAME=Priya (Customer Support Lead)
+M7_WITNESS_1=Three agents opened Ticket #419 between [10:05 AM] and [10:20 AM], and all three got logged out a few minutes later.
+M7_WITNESS_2=Everyone in support uses the shared [browser ticket portal] on managed Chromebooks with admin access to customer refunds.
+M7_WITNESS_3=The customer who sent the ticket attached a blank screenshot and wrote strange script tags inside the message box.
+
+M8_INTRO=A privacy researcher warned Asterion that changing the invoice number in the billing URL shows receipts belonging to completely different companies. Inspect the API logs, talk to the API engineer, and decide how to secure the endpoint.
+M8_OPT_1=Enforce an ownership check verifying the logged-in user owns the requested invoice ID, switch to random UUIDs, and rotate exposed links.
+M8_IMPACT=Attackers easily guess sequential IDs like 1001, 1002, and 1003 (IDOR). Hiding the ID in a POST body does not protect data—the server must always verify that the logged-in user actually has permission to view that record.
+M8_WITNESS_NAME=Karan (API Platform Engineer)
+M8_WITNESS_1=The billing API received over [14,000 sequential requests] between [1:00 AM] and [2:30 AM] from a single cloud IP.
+M8_WITNESS_2=Our mobile app and [web billing portal] both call the exact same `/api/v1/invoices/{id}` endpoint using sequential numbers.
+M8_WITNESS_3=The endpoint checks whether the user is logged in, but it never checks if the invoice belongs to their company ID.
+
+M9_INTRO=Audit logs show a regular user account suddenly performing administrator actions—approving vendor payouts—without ever logging in as an admin. Examine the token clues, talk to the security architect, and choose your response.
+M9_OPT_1=Reject unsigned or weak  tokens strictly, rotate the server's JWT signing secret immediately, and revoke all active admin tokens.
+M9_IMPACT=JSON Web Tokens (JWTs) are only trustworthy when the server strictly verifies the cryptographic signature and algorithm. If an app accepts weak secrets or `alg: none`, any user can edit their token role from `user` to `admin`.
+M9_WITNESS_NAME=Neha (Application Security Architect)
+M9_WITNESS_1=The fake admin payout approvals occurred at [4:45 PM] right before the daily bank batch closed.
+M9_WITNESS_2=The requests came from a standard [desktop browser], not an internal admin workstation, carrying a modified authorization header.
+M9_WITNESS_3=A developer left a short test signing key inside the production environment file during last month's migration.
+
+M10_INTRO=During a routine web build, Asterion's build server downloaded a newly updated third-party UI package that immediately tried connecting to an unknown external server. Inspect the build artifacts, talk to the release engineer, and choose how to respond.
+M10_OPT_1=Pin exact verified package versions in package-lock.json, remove the malicious dependency, rebuild from a clean container, and rotate CI secrets.
+M10_IMPACT=Software supply-chain attacks hide malware inside open-source packages or typosquatted library names. Running untrusted install scripts exposes build secrets and ships malicious code directly to every website visitor.
+M10_WITNESS_NAME=Vikram (Release & Build Engineer)
+M10_WITNESS_1=The strange outbound connection happened at [6:12 PM] during the automated nightly frontend build.
+M10_WITNESS_2=The build ran on our [shared CI runner] which holds environment variables for cloud storage and deployment keys.
+M10_WITNESS_3=Someone updated a chart helper library using a slightly misspelled package name earlier that afternoon.
+
+WEB_ENDING_GOOD=GLASS FORTRESS SECURED: You closed every web vulnerability—fixing SQL injection, blocking Stored XSS, enforcing API ownership checks, hardening JWT validation, and cleaning the build pipeline. Asterion's web applications are now locked down against modern application attacks.
+WEB_ENDING_NEUTRAL=PARTIAL PATCH: You fixed several web bugs, but uninspected clues or partial fixes left minor gaps in Asterion's API and token handling. Customer services stayed online, though further hardening is needed.
+WEB_ENDING_BAD=PORTAL COMPROMISED: Unpatched injection flaws and forged tokens allowed attackers to extract customer records and hijack admin sessions across Asterion's web platform.
+
+M11_INTRO=Cloud billing alerts detected 40 high-cost virtual machines spun up overnight in an unused overseas cloud region using an Asterion developer's access key. Check the cloud clues, talk to the developer, and decide what to do first.
+M11_OPT_1=Revoke and delete the leaked IAM access key immediately, terminate the unauthorized servers, and scrub the key from Git history.
+M11_IMPACT=Automated bots scan public Git repositories continuously and steal exposed cloud keys within seconds of a commit. Waiting even an hour lets attackers mine cryptocurrency or pivot deeper into your cloud account.
+M11_WITNESS_NAME=Arjun (Cloud Integration Developer)
+M11_WITNESS_1=The unauthorized servers launched at [1:40 AM], just nine minutes after I pushed a demo script to GitHub.
+M11_WITNESS_2=I tested the upload script on my [personal coding laptop] and forgot to move the API keys into an `.env` file before pushing.
+M11_WITNESS_3=That IAM user had broad power-user permissions because I created it quickly for testing last year.
+
+M12_INTRO=An external security researcher notified Asterion that a cloud storage bucket holding customer ID scans and contracts can be opened without a password from any web browser. Inspect the bucket clues, talk to the cloud admin, and choose your response.
+M12_OPT_1=Enable Block Public Access on the bucket immediately, enable server-side encryption, review access logs for downloads, and notify affected teams.
+M12_IMPACT=Public cloud storage misconfigurations are one of the largest causes of data leaks worldwide. Security through obscurity (long filenames) fails because bucket listing permissions still expose every file name to anyone online.
+M12_WITNESS_NAME=Meera (Cloud Infrastructure Admin)
+M12_WITNESS_1=The bucket policy was changed at [5:20 PM] yesterday when a vendor asked for temporary access to test reports.
+M12_WITNESS_2=Access logs show automated requests coming from multiple [external cloud scanners] overnight.
+M12_WITNESS_3=The bucket was originally created for public marketing brochures before someone uploaded private contract backups into a subfolder.
+
+M13_INTRO=Several Asterion managers clicked a link asking them to approve a "Calendar Sync Helper" app using their corporate Microsoft/Google work login. No passwords were entered, yet emails are quietly forwarding outside the company. Check the clues, talk to the IT admin, and choose the fix.
+M13_OPT_1=Revoke the malicious OAuth app permissions, delete the hidden inbox forwarding rules, and require admin approval for all third-party apps.
+M13_IMPACT=In OAuth consent phishing, attackers trick users into granting an app permission to read mail and files. Changing a user's password does NOT revoke an OAuth token—you must explicitly remove the malicious app from the identity portal.
+M13_WITNESS_NAME=Siddharth (Identity & Access Admin)
+M13_WITNESS_1=Four managers approved the app between [9:15 AM] and [9:40 AM] right before their morning leadership meeting.
+M13_WITNESS_2=They approved the prompt on their [work laptops and phones], which looked like a genuine single-sign-on consent screen.
+M13_WITNESS_3=The app requested `Mail.ReadWrite` and `MailboxSettings.ReadWrite` permissions instead of basic calendar access.
+
+M14_INTRO=Monitoring on Asterion's Kubernetes cluster flagged a web container running unexpected host-level commands and reading files outside its isolated folder. Inspect the container clues, talk to the DevOps lead, and choose your response.
+M14_OPT_1=Isolate and terminate the compromised privileged pod, remove `hostPath` mounts and root privileges, and rotate the cluster node credentials.
+M14_IMPACT=Containers are only isolated when run with least privilege. Giving a container `privileged: true` or mounting the host filesystem (`/`) lets an attacker break out of the container and take over the entire underlying cloud server.
+M14_WITNESS_NAME=Ananya (DevOps & Platform Lead)
+M14_WITNESS_1=The unusual host commands began at [11:05 PM] right after an attacker exploited an upload bug inside the container.
+M14_WITNESS_2=The pod was running on [PROD-NODE-03] with root privileges enabled to simplify log collection.
+M14_WITNESS_3=Other customer containers share the exact same underlying worker node in the cluster.
+
+M15_INTRO=An attacker who gained temporary cloud admin access scheduled Asterion's main encryption keys (KMS) for deletion and began wiping automated database snapshots. Review the final cloud clues, talk to the Cloud Director, and execute your response.
+M15_OPT_1=Cancel the KMS key deletion immediately, lock down root/IAM policies with SCP guardrails, copy snapshots to an isolated backup account, and revoke compromised sessions.
+M15_IMPACT=Cloud ransomware targets encryption keys and backups rather than encrypting files one by one. If a master KMS key is deleted, encrypted databases become permanently unreadable—so canceling key deletion and isolating backups immediately is critical.
+M15_WITNESS_NAME= Kabir (VP of Cloud & Security)
+M15_WITNESS_1=The key-deletion schedule was triggered at [2:50 AM] with the minimum 7-day waiting window.
+M15_WITNESS_2=The commands ran from an [assumed admin role] lacking hardware MFA enforcement.
+M15_WITNESS_3=Our isolated recovery vault is still intact, but only if we lock the key policies right now.
+
+CLOUD_ENDING_GOOD=SKYLINE LOCKED DOWN: You revoked leaked cloud keys, sealed public storage buckets, removed malicious OAuth apps, stopped a container breakout, and saved Asterion's master KMS keys. Asterion's cloud environment is resilient and protected.
+CLOUD_ENDING_NEUTRAL=PARTIAL RECOVERY: You stopped the main cloud outage, though missed configuration clues left minor identity permissions overly broad. Core customer data survived, with follow-up audits required.
+CLOUD_ENDING_BAD=CLOUD LOCKOUT: Delayed action allowed attackers to wipe backups and schedule master encryption keys for destruction, leaving Asterion's cloud services crippled.
+
+M1_OPT_2=Delete the email from Mira's inbox and reset only her password, without blocking the fake domain on the company mail filter.
+M1_OPT_3=Send a general reminder to Mira's team to watch out for spam emails, without saving the HTML file for security review.
+M1_OPT_4=Forward the email to a few team leaders so they can click the button and test if the link works on their computers.
+
+M2_OPT_2=Force a password reset for Devon, without ending his active login sessions or turning on two-step verification (MFA).
+M2_OPT_3=Turn on MFA for Devon's account, while leaving his old password and current active sessions untouched until tomorrow.
+M2_OPT_4=Send Devon a message to change his password next week while keeping his current sessions open so server updates are not delayed.
+
+M3_OPT_2=Block the external IP address on the firewall, while leaving the analytics server connected with the scheduled task still running.
+M3_OPT_3=Remove the `/tmp/.telemetry_sync` script file from the server, without saving its running memory or checking for hidden copies.
+M3_OPT_4=Restart the analytics server remotely and clear its network logs to see if the strange connections stop on their own.
+
+M4_OPT_2=Disable the compromised service account `svc_backup_01`, while leaving the jump server's open access to the R&D database unchanged.
+M4_OPT_3=Change the password for `svc_backup_01`, without reviewing what files were already copied from the R&D folder.
+M4_OPT_4=Slow down the internet speed on the R&D folder quietly without disabling the service account so nightly backups keep running.
+
+M5_OPT_2=Block the outbound file transfer on the gateway, without rotating the compromised signing tokens or isolating internal network zones.
+M5_OPT_3=Rotate the API passwords on the signing server, while leaving the staged archive chunks in `/var/spool/.pkg_out` unexamined.
+M5_OPT_4=Turn off firewall alerts for a day and watch the file transfer quietly to see where the stolen data is being sent.
+
+M6_OPT_2=Block the attacking IP address in the web firewall, while leaving the string-joined SQL login query in the code unpatched.
+M6_OPT_3=Add input length limits on the email box, without switching the login query to prepared statements.
+M6_OPT_4=Add a simple blacklist filter blocking the word (SELECT) on the login page while keeping the existing database query unchanged.
+
+M7_OPT_2=Delete Ticket #419 from the support database, without adding HTML output escaping to prevent future script tickets.
+M7_OPT_3=Log out all support agents to clear their cookies, while leaving Ticket #419 visible in the queue.
+M7_OPT_4=Close Ticket #419 in the dashboard and ask support agents to avoid opening older tickets from that customer.
+
+M8_OPT_2=Add an ownership check on the invoice endpoint, while keeping predictable sequential invoice numbers (`1001, 1002...`) in URLs.
+M8_OPT_3=Rate-limit the billing API to 20 requests per minute, without checking whether the user owns the requested invoice ID.
+M8_OPT_4=Hide the invoice number from the browser address bar using a POST request while keeping the same backend lookup logic.
+
+M9_OPT_2=Rotate the server's JWT signing secret, without disabling `"alg": "none"` unsigned token acceptance in the middleware.
+M9_OPT_3=Revoke `dev_intern`'s admin actions manually, while keeping the weak test signing key in production.
+M9_OPT_4=Demote the suspicious user account back to normal status in the database while leaving the current JWT signing secret active.
+
+M10_OPT_2=Remove the typosquatted package from `package.json`, without rotating the CI secrets that were exposed during the build.
+M10_OPT_3=Block `drop.badhost.net` on the firewall, while keeping the misspelled dependency installed in the build cache.
+M10_OPT_4=Ignore the outbound warning since the website build finished with zero compiler errors and deploy the bundle to production.
+
+M11_OPT_2=Delete the leaked IAM access key in AWS, without shutting down the 40 unauthorized GPU servers already running.
+M11_OPT_3=Terminate the 40 unauthorized GPU servers, while leaving the leaked IAM key active until Arjun finishes testing.
+M11_OPT_4=Email the developer to delete the key from his code tomorrow morning and set a billing alert if costs rise further.
+
+M12_OPT_2=Remove the public bucket policy rule, without turning on account-level `Block Public Access` or checking download logs.
+M12_OPT_3=Move the private contract PDFs to a separate bucket, while leaving the original bucket open to public listing.
+M12_OPT_4=Rename the files inside the bucket to longer random names while leaving public read permissions enabled so existing links don't break.
+
+M13_OPT_2=Revoke the malicious OAuth app from the identity portal, without removing the hidden inbox forwarding rules it already created.
+M13_OPT_3=Delete the hidden inbox forwarding rules on the 4 managers' accounts, while leaving the OAuth app connected.
+M13_OPT_4=Force password resets for the affected managers while leaving their approved third-party connected apps active.
+
+M14_OPT_2=Terminate the compromised pod immediately, without removing `privileged: true` from the Kubernetes deployment template.
+M14_OPT_3=Remove the `/hostfs` volume mount from the YAML config, while leaving the infected pod running on `PROD-NODE-03`.
+M14_OPT_4=Increase CPU and memory limits on the container so the extra background processes stop slowing down customer traffic.
+
+M15_OPT_2=Cancel the KMS key deletion immediately, without copying the surviving database snapshots to an isolated recovery account.
+M15_OPT_3=Revoke the compromised admin session, while leaving the 7-day KMS key deletion timer running until morning review.
+M15_OPT_4=Wait 24 hours to see if the attacker demands a ransom note before changing any encryption key policies.
+
+
+SOC_SQ_1_TITLE=USB DROP IN PARKING LOT
+SOC_SQ_1_DESC=Security finds an unlabeled USB drive labeled 'Q4 Salaries'. What is the right move?
+SOC_SQ_1_A=Plug it into a work laptop to check who owns it
+SOC_SQ_1_B=Hand it to SOC/IT for isolated inspection
+SOC_SQ_1_C=Throw it in a desk drawer and ignore it
+SOC_SQ_1_ANS=b
+SOC_SQ_1_NOTE=Unknown USB drives can carry malware or act as fake keyboards (BadUSB).
+
+SOC_SQ_2_TITLE=DNS SPIKE AT 3 AM
+SOC_SQ_2_DESC=One workstation makes 5,000 requests to 'xk92a.ru' in 10 minutes. Likely cause?
+SOC_SQ_2_A= Normal OS update
+SOC_SQ_2_B= Possible malware C2 beacon or DNS tunneling
+SOC_SQ_2_C=Printer jam
+SOC_SQ_2_ANS=b
+SOC_SQ_2_NOTE=High-frequency requests to random domains often signal command-and-control traffic.
+
+SOC_SQ_3_TITLE=URGENT CEO WIRE EMAIL
+SOC_SQ_3_DESC=An email from 'ceo@aster1on.com' asks Finance for an urgent gift card transfer. First check?
+SOC_SQ_3_A= Verify out-of-band by calling the CEO directly
+SOC_SQ_3_B=Reply asking if it's real
+SOC_SQ_3_C=Forward to all staff
+SOC_SQ_3_ANS=a
+SOC_SQ_3_NOTE=Always verify urgent financial requests through a separate, trusted channel.
+
+
+WEB_SQ_1_TITLE=SUSPICIOUS HEADER
+WEB_SQ_1_DESC=An API response leaks 'X-Powered-By: Express/4.16.1'. What is the cleanest fix?
+WEB_SQ_1_A= Disable the header in server config
+WEB_SQ_1_B=Rename the endpoint to /v2
+WEB_SQ_1_C=Block all GET requests
+WEB_SQ_1_ANS=a
+WEB_SQ_1_NOTE=Hiding server version headers prevents attackers from targeting known version flaws.
+
+WEB_SQ_2_TITLE=EXPOSED .ENV FILE
+WEB_SQ_2_DESC=A developer accidentally pushed '.env' with DB passwords to GitHub. What do you do FIRST?
+WEB_SQ_2_A=Add .env to .gitignore only
+WEB_SQ_2_B=Rotate/change all leaked passwords immediately
+WEB_SQ_2_C=Delete the README
+WEB_SQ_2_ANS=b
+WEB_SQ_2_NOTE=Once a secret hits a repo, assume it is compromised and rotate it immediately.
+
+WEB_SQ_3_TITLE=OPEN REDIRECT
+WEB_SQ_3_DESC=Login redirects using '?next=https://evil.site'. Which fix stops open redirects?
+WEB_SQ_3_A=Allow only relative paths or an approved domain list
+WEB_SQ_3_B=Base64-encode the URL
+WEB_SQ_3_C=Use HTTP instead of HTTPS
+WEB_SQ_3_ANS=a
+WEB_SQ_3_NOTE=Always validate redirect targets against an allowlist or internal relative paths.
+
+
+CLOUD_SQ_1_TITLE=PUBLIC S3 BUCKET
+CLOUD_SQ_1_DESC=A backup bucket containing customer PDFs is set to 'Public Read'. Best immediate action?
+CLOUD_SQ_1_A=Enable Block Public Access and audit access logs
+CLOUD_SQ_1_B=Rename the bucket
+CLOUD_SQ_1_C= Delete the IAM group
+CLOUD_SQ_1_ANS=a
+CLOUD_SQ_1_NOTE=Block public access right away, then check logs to see if anything was downloaded.
+
+CLOUD_SQ_2_TITLE=STALE IAM KEY
+CLOUD_SQ_2_DESC=An intern who left 4 months ago still has an active CLI access key. What should you do?
+CLOUD_SQ_2_A=Lower their password expiry
+CLOUD_SQ_2_B=Deactivate and delete the unused access key
+CLOUD_SQ_2_C=Rename their username
+CLOUD_SQ_2_ANS=b
+CLOUD_SQ_2_NOTE=Unused access keys for departed staff are a common entry point for cloud breaches.
+
+CLOUD_SQ_3_TITLE=MFA FATIGUE
+CLOUD_SQ_3_DESC=An engineer gets 15 unexpected MFA push prompts at 2 AM. What is the safest response?
+CLOUD_SQ_3_A=Approve once to stop the alerts
+CLOUD_SQ_3_B=Deny all prompts, reset password, and alert SOC
+CLOUD_SQ_3_C=Turn off MFA temporarily
+CLOUD_SQ_3_ANS=b
+CLOUD_SQ_3_NOTE=Repeated push prompts usually mean someone already has the password.
+
+M5_CHECK_PROMPT=Which domain is a fake look-alike of asterion.com?  (a) mail.asterion.com  (b) aster1on.com  (c) docs.asterion.com
+M5_CHECK_HINT=Look closely for a digit replacing a letter.
+M5_CHECK_ANS=b
+
+M10_CHECK_PROMPT=Which package.json script runs automatically right after 'npm install'?  (a) start  (b) test  (c) postinstall
+M10_CHECK_HINT=It literally runs *post* (after) install.
+M10_CHECK_ANS=c
+
+M15_CHECK_PROMPT=Which IAM permission grants full admin access to everything?  (a) *  (b) s3:GetObject  (c) ec2:DescribeInstances
+M15_CHECK_HINT=Think of the wildcard symbol.
+M15_CHECK_ANS=a
